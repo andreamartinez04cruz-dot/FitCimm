@@ -1,0 +1,13 @@
+Controlador\SocioController.class
+Dao\IngresoDao.class
+Modelo\Reporte.class
+Dao\SocioDao.class
+Util\Conexion.class
+Controlador\ReporteController.class
+Modelo\Socio.class
+Servicio\IngresoServicio.class
+com\mycompany\fitcimm\JakartaRestConfiguration.class
+com\mycompany\fitcimm\resources\JakartaEE10Resource.class
+Modelo\Ingreso.class
+Dao\ReporteDao.class
+Servicio\ReporteServicio.class
