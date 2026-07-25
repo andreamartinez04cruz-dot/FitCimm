@@ -1,28 +1,17 @@
 package Modelo;
 
-import java.math.BigDecimal;
-
 public class Plan {
+
     private int idPlan;
-    private String nombrePlan;
+    private String nombre;
     private int duracionDias;
-    private BigDecimal Valor;
-    private Boolean activo;
+    private double valor;
+    private boolean activo;
 
-    //Constructor
+
     public Plan() {
+    }
 
-    }
-    
-    public Plan(int idPlan, String nombrePlan, int duracionDias, BigDecimal valor, Boolean activo) {
-        this.idPlan = idPlan;
-        this.nombrePlan = nombrePlan;
-        this.duracionDias = duracionDias;
-        Valor = valor;
-        this.activo = activo;
-    }
-        
-        //Getter and Setter
 
     public int getIdPlan() {
         return idPlan;
@@ -32,13 +21,15 @@ public class Plan {
         this.idPlan = idPlan;
     }
 
-    public String getNombrePlan() {
-        return nombrePlan;
+
+    public String getNombre() {
+        return nombre;
     }
 
-    public void setNombrePlan(String nombrePlan) {
-        this.nombrePlan = nombrePlan;
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
+
 
     public int getDuracionDias() {
         return duracionDias;
@@ -48,25 +39,22 @@ public class Plan {
         this.duracionDias = duracionDias;
     }
 
-    public BigDecimal getValor() {
-        return Valor;
+
+    public double getValor() {
+        return valor;
     }
 
-    public void setValor(BigDecimal valor) {
-        Valor = valor;
+    public void setValor(double valor) {
+        this.valor = valor;
     }
 
-    public Boolean getActivo() {
+
+    public boolean isActivo() {
         return activo;
     }
 
-    public void setActivo(Boolean activo) {
+    public void setActivo(boolean activo) {
         this.activo = activo;
     }
+
 }
-
-    
-
-
-
-    

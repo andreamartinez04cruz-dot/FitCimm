@@ -1,38 +1,32 @@
 package Modelo;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.sql.Date;
 
 public class Membresia {
-    private int idMenbresia;
+
+    private int idMembresia;
     private int idSocio;
     private int idPlan;
-    private LocalDate fechaInicio;
-    private LocalDate fechaFin;
-    private BigDecimal valorPagado;
 
-    //Constructor
+    private Date fechaInicio;
+    private Date fechaFin;
+
+    private double valorPagado;
+
+    // Para mostrar información en consultas
+    private String documento;
+    private String nombreSocio;
+    private String nombrePlan;
+
     public Membresia() {
-
     }
 
-    public Membresia(int idMenbresia, int idSocio, int idPlan, LocalDate fechaInicio, LocalDate fechaFin, BigDecimal valorPagado) {
-        this.idMenbresia = idMenbresia;
-        this.idSocio = idSocio;
-        this.idPlan = idPlan;
-        this.fechaInicio = fechaInicio;
-        this.fechaFin = fechaFin;
-        this.valorPagado = valorPagado;
+    public int getIdMembresia() {
+        return idMembresia;
     }
 
-    //Getter and Setter
-
-    public int getIdMenbresia() {
-        return idMenbresia;
-    }
-
-    public void setIdMenbresia(int idMenbresia) {
-        this.idMenbresia = idMenbresia;
+    public void setIdMembresia(int idMembresia) {
+        this.idMembresia = idMembresia;
     }
 
     public int getIdSocio() {
@@ -51,29 +45,52 @@ public class Membresia {
         this.idPlan = idPlan;
     }
 
-    public LocalDate getFechaInicio() {
+    public Date getFechaInicio() {
         return fechaInicio;
     }
 
-    public void setFechaInicio(LocalDate fechaInicio) {
+    public void setFechaInicio(Date fechaInicio) {
         this.fechaInicio = fechaInicio;
     }
 
-    public LocalDate getFechaFin() {
+    public Date getFechaFin() {
         return fechaFin;
     }
 
-    public void setFechaFin(LocalDate fechaFin) {
+    public void setFechaFin(Date fechaFin) {
         this.fechaFin = fechaFin;
     }
 
-    public BigDecimal getValorPagado() {
+    public double getValorPagado() {
         return valorPagado;
     }
 
-    public void setValorPagado(BigDecimal valorPagado) {
+    public void setValorPagado(double valorPagado) {
         this.valorPagado = valorPagado;
     }
-    
-   
+
+    public String getDocumento() {
+        return documento;
+    }
+
+    public void setDocumento(String documento) {
+        this.documento = documento;
+    }
+
+    public String getNombreSocio() {
+        return nombreSocio;
+    }
+
+    public void setNombreSocio(String nombreSocio) {
+        this.nombreSocio = nombreSocio;
+    }
+
+    public String getNombrePlan() {
+        return nombrePlan;
+    }
+
+    public void setNombrePlan(String nombrePlan) {
+        this.nombrePlan = nombrePlan;
+    }
+
 }

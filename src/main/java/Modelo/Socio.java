@@ -1,39 +1,22 @@
 package Modelo;
 
-import java.time.LocalDate;
+import java.sql.Date;
 
 public class Socio {
+
     private int idSocio;
     private String documento;
     private String nombres;
     private String apellidos;
     private String telefono;
     private String correo;
-    private LocalDate fechaNacimiento;
+    private Date fechaNacimiento;
     private boolean activo;
-    private EstadoMembresia estadoMembresia;
+    private Date fechaFin;
+    private int diasRestantes;
 
-    // constructor vacio y constructor con parametros
     public Socio() {
-        
     }
-
-    public Socio(int idSocio, String documento, String nombres, String apellidos, String telefono, String correo, LocalDate fechaNacimiento, boolean activo, EstadoMembresia estadoMembresia) {
-        this.idSocio = idSocio;
-        this.documento = documento;
-        this.nombres = nombres;
-        this.apellidos = apellidos;
-        this.telefono = telefono;
-        this.correo = correo;
-        this.fechaNacimiento = fechaNacimiento;
-        this.activo = activo;
-        this.estadoMembresia = estadoMembresia;
-    }
-    
-    
-
-
-    // getters y setters de cada atributo
 
     public int getIdSocio() {
         return idSocio;
@@ -83,11 +66,11 @@ public class Socio {
         this.correo = correo;
     }
 
-    public LocalDate getFechaNacimiento() {
+    public Date getFechaNacimiento() {
         return fechaNacimiento;
     }
 
-    public void setFechaNacimiento(LocalDate fechaNacimiento) {
+    public void setFechaNacimiento(Date fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
@@ -99,12 +82,20 @@ public class Socio {
         this.activo = activo;
     }
 
-    public EstadoMembresia getEstadoMembresia() {
-        return estadoMembresia;
+    public Date getFechaFin() {
+        return fechaFin;
     }
 
-    public void setEstadoMembresia(EstadoMembresia estadoMembresia) {
-        this.estadoMembresia = estadoMembresia;
+    public void setFechaFin(Date fechaFin) {
+        this.fechaFin = fechaFin;
     }
-    
+
+    public int getDiasRestantes() {
+        return diasRestantes;
+    }
+
+    public void setDiasRestantes(int diasRestantes) {
+        this.diasRestantes = diasRestantes;
+    }
+
 }

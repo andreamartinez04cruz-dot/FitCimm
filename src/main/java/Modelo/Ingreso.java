@@ -1,15 +1,19 @@
 package Modelo;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.sql.Date;
+import java.sql.Time;
 
 public class Ingreso {
+
     private int idIngreso;
     private int idSocio;
-    private LocalDate fechaIngreso;
-    private LocalTime horaIngreso;
+    private String nombreSocio;
+    private Date fechaIngreso;
+    private Time horaIngreso;
 
-    //Getter and Setter
+    public Ingreso() {
+    }
+
     public int getIdIngreso() {
         return idIngreso;
     }
@@ -26,19 +30,28 @@ public class Ingreso {
         this.idSocio = idSocio;
     }
 
-    public LocalDate getFechaIngreso() {
+    public String getNombreSocio() {
+        return nombreSocio;
+    }
+
+    public void setNombreSocio(String nombreSocio) {
+        this.nombreSocio = nombreSocio;
+    }
+
+    public Date getFechaIngreso() {
         return fechaIngreso;
     }
 
-    public void setFechaIngreso(LocalDate fechaIngreso) {
+    public void setFechaIngreso(Date fechaIngreso) {
         this.fechaIngreso = fechaIngreso;
     }
 
-    public LocalTime getHoraIngreso() {
+    public Time getHoraIngreso() {
         return horaIngreso;
     }
 
-    public void setHoraIngreso(LocalTime horaIngreso) {
+    public void setHoraIngreso(Time horaIngreso) {
         this.horaIngreso = horaIngreso;
     }
+
 }

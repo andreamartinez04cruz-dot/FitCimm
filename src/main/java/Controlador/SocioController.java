@@ -1,50 +1,71 @@
 package Controlador;
 
-import Modelo.Socio;
-import Servicio.SocioService;
+import Dao.IngresoDao;
+import Modelo.Ingreso;
+import Servicio.IngresoServicio;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.time.LocalDate;
+import java.io.IOException;
+import java.util.ArrayList;
 
-@WebServlet("/SocioController")
+@WebServlet(name = "SocioController", urlPatterns = {"/SocioController"})
 public class SocioController extends HttpServlet {
 
-    private SocioService service = new SocioService();
+    private IngresoServicio servicio = new IngresoServicio();
+    private IngresoDao ingresoDao = new IngresoDao();
 
     @Override
-    protected void doPost(HttpServletRequest req,
-                          HttpServletResponse resp) {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
-        String accion = req.getParameter("accion");
+        doPost(request, response);
 
-        if ("registrar".equals(accion)) {
-
-            Socio socio = new Socio();
-
-            socio.setDocumento(req.getParameter("documento"));
-            socio.setNombres(req.getParameter("nombre"));
-            socio.setApellidos(req.getParameter("apellido"));
-            socio.setTelefono(req.getParameter("telefono"));
-            socio.setCorreo(req.getParameter("correo"));
-            socio.setFechaNacimiento(LocalDate.parse(req.getParameter("fechanacimiento")));
-
-            try {
-             service.MtRegistrarSocio(socio);
-
-req.setAttribute("mensaje", "¡El socio se registró correctamente!");
-req.getRequestDispatcher("RegistroSocio.jsp").forward(req, resp);
-            } 
-            catch (Exception e) {
-                req.setAttribute("error", e.getMessage());
-
-                try {
-                    req.getRequestDispatcher("RegistroSocio.jsp").forward(req, resp);
-                } catch (Exception ex) {
-                    ex.printStackTrace();
-                }
-            }
-        }
     }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String accion = request.getParameter("accion");
+
+        if (accion == null) {
+            accion = "";
+        }
+
+        switch (accion) {
+
+            case "registrar":
+
+                String documento = request.getParameter("documento");
+
+                String mensaje = servicio.registrarIngreso(documento);
+
+                request.setAttribute("mensaje", mensaje);
+
+                break;
+
+            case "consultar":
+
+                String fecha = request.getParameter("fecha");
+
+                ArrayList<Ingreso> lista = ingresoDao.listarPorFecha(fecha);
+
+                request.setAttribute("lista", lista);
+
+                break;
+
+            default:
+
+                break;
+
+        }
+
+        request.getRequestDispatcher("GestionIngreso.jsp")
+               .forward(request, response);
+
+    }
+
 }
